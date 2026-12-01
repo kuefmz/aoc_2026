@@ -1,4 +1,3 @@
-import argparse
 from collections import Counter
 from heapq import nsmallest
 from math import prod
@@ -21,12 +20,8 @@ def part2(path: Path) -> int:
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Run one part of Day 1.")
-    parser.add_argument("part", type=int, choices=(1, 2))
-    args = parser.parse_args()
-    solve = (part1, part2)[args.part - 1]
-
     day_folder = Path(__file__).resolve().parent
-    for filename in ("input1.txt", "input2.txt"):
-        answer = solve(day_folder / filename)
-        print(f"{filename} (Part {args.part}): {answer}")
+    for part, solve in enumerate((part1, part2), start=1):
+        for filename in ("input1.txt", "input2.txt"):
+            answer = solve(day_folder / filename)
+            print(f"{filename} (Part {part}): {answer}")
